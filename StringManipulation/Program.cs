@@ -34,6 +34,7 @@ internal class Program
             int optionSelected = int.Parse(Console.ReadLine());
 
             StringOperations stringOperations = new StringOperations(logger);
+            Console.Clear();
 
             switch (optionSelected)
             {
