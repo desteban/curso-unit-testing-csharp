@@ -12,7 +12,8 @@ namespace StringManipulation
     public class StringOperations
     {
         private readonly ILogger _logger;
-        public StringOperations() {
+        public StringOperations()
+        {
         }
 
         public StringOperations(ILogger<StringOperations> logger)
@@ -34,7 +35,7 @@ namespace StringManipulation
 
         public int GetStringLength(string str)
         {
-            if(str is null)
+            if (str is null)
             {
                 throw new ArgumentNullException();
             }
@@ -51,7 +52,7 @@ namespace StringManipulation
 
         public string TruncateString(string input, int maxLength)
         {
-            if(maxLength <=0)
+            if (maxLength <= 0)
             {
                 throw new ArgumentOutOfRangeException();
             }

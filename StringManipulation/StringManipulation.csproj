@@ -24,4 +24,12 @@
     </Content>
   </ItemGroup>
 
+  <ItemGroup>
+    <EditorConfigFiles Remove="C:\Users\esteb\www\local\curso-unit-testing-csharp\StringManipulation\.editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="C:\Users\esteb\www\local\curso-unit-testing-csharp\StringManipulation\.editorconfig" />
+  </ItemGroup>
+
 </Project>
