@@ -26,6 +26,31 @@ namespace StringManipulation.Tests
         }
 
         /*
+         Podemos saltar algunas pruebas de ser necesario, para esto podemos pasar el
+        parámetro Skip al Fact, este parámetro debe ser un string, el cual debe decir
+        el motivo por el que se está omitiendo dicho test
+         */
+        [Fact(Skip = "Esta prueba está repetida, ConcatenateStrings()")]
+        public void ConcatenateStrings_Skip()
+        {
+            // Arrange
+            var strOperation = new StringOperations();
+            string str1 = "Hello";
+            string str2 = "World";
+            string optimalResult = $"{str1} {str2}";
+            string result = strOperation.ConcatenateStrings(str1, str2);
+
+            /*
+             Validaciones, en este caso validamos que no retorne un nulo, que no sea un
+            string vacío y que retorne los datos esperados
+             */
+            Assert.NotNull(result);
+            Assert.NotEmpty(result);
+            Assert.Equal(optimalResult, result);
+        }
+
+
+        /*
          Cuando validamos funciones que retorne valores bool debemos validar los casos, esto
         con el fin de validar el correcto funcionamiento de la funcionalidad
         - validamos los escenarios cuando la respuesta debe ser true
@@ -116,7 +141,32 @@ namespace StringManipulation.Tests
             string optimalResult = "Awes";
 
             Assert.Equal(optimalResult, result);
-
         }
+
+
+        /*
+         Podemos reutilizar una prueba, esto con el fin de validar
+        el comportamiento en varios escenarios, en este caso para
+        validar varios números romanos
+
+        Debemos utilizar [Theory]
+        InlineData no permite pasarle parámetros al test
+         */
+        [Theory]
+        [InlineData("V", 5)]
+        [InlineData("X", 10)]
+        [InlineData("M", 1000)]
+        [InlineData("L", 50)]
+        [InlineData("CL", 150)]
+
+        public void FromRomanToNumber(string romanNumber, int expected)
+        {
+            StringOperations stringOperations = new StringOperations();
+            int result = stringOperations.FromRomanToNumber(romanNumber);
+
+            Assert.Equal(expected, result);
+        }
+
+
     }
 }
