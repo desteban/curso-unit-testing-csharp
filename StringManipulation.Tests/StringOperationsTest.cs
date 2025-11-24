@@ -50,5 +50,73 @@ namespace StringManipulation.Tests
 
             Assert.False(result);
         }
+
+        [Fact]
+        public void QuantintyInWords()
+        {
+            string word = "cat";
+            int quantity = 5;
+            StringOperations stringOperations = new StringOperations();
+            string result = stringOperations.QuantintyInWords(word, quantity);
+            string optimalResult = "cinco cats";
+
+            Assert.StartsWith("cinco", result);
+            Assert.Contains("cat", result);
+            Assert.Equal("cinco cats", result);
+        }
+
+        [Fact]
+        public void GetStringLength_Null()
+        {
+            StringOperations stringOperations = new StringOperations();
+            //var result = stringOperations.GetStringLength(null);
+
+            Assert.ThrowsAny<ArgumentNullException>(() => stringOperations.GetStringLength(null));
+        }
+
+
+        [Fact]
+        public void GetStringLength()
+        {
+            StringOperations stringOperations = new StringOperations();
+            int result = stringOperations.GetStringLength("World");
+            int optimalResult = 5;
+
+            Assert.Equal(optimalResult, result);
+        }
+
+        [Fact]
+        public void TruncateString_Exception()
+        {
+            StringOperations stringOperations = new StringOperations();
+
+            Assert.ThrowsAny<ArgumentOutOfRangeException>(() => stringOperations.TruncateString("Awesome", 0));
+        }
+
+        [Fact]
+        public void TruncateString_Full()
+        {
+            string word = "Awesome";
+            int maxLenth = word.Length;
+            StringOperations stringOperations = new StringOperations();
+            string result = stringOperations.TruncateString(word, maxLenth);
+            string optimalResult = word;
+
+            Assert.Equal(optimalResult, result);
+
+        }
+
+        [Fact]
+        public void TruncateString()
+        {
+            string word = "Awesome";
+            int maxLenth = 4;
+            StringOperations stringOperations = new StringOperations();
+            string result = stringOperations.TruncateString(word, maxLenth);
+            string optimalResult = "Awes";
+
+            Assert.Equal(optimalResult, result);
+
+        }
     }
 }
